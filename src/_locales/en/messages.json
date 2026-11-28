@@ -101,6 +101,12 @@
   "ifShowCandidateCaptionLabel": {
     "message": "Show multiple translation candidates when a single word is translated."
   },
+  "ifShowPinyinLabel": {
+    "message": "Show pinyin for Chinese text"
+  },
+  "ifShowPinyinCaptionLabel": {
+    "message": "Show the pinyin (romanization) of the selected text when it is Chinese."
+  },
   "whenSelectTextLabel": {
     "message": "Behavior when selecting text"
   },

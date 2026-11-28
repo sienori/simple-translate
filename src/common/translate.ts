@@ -1,6 +1,7 @@
 import browser from "webextension-polyfill";
 import log from "loglevel";
 import { getSettings } from "src/settings/settings";
+import { isChineseLang, toPinyin } from "./pinyin";
 import {
   DeepLTranslateResponse,
   emptyTranslateResult,
@@ -33,6 +34,14 @@ const setHistory = async (
   await browser.storage.session.set({
     [`${sourceLang}-${targetLang}-${translationApi}-${sourceWord}`]: result
   });
+};
+
+// Pinyin depends on the settings, not on the translation itself, so it is added
+// after the history lookup and never stored in the history.
+const addPinyin = (sourceWord: string, result: TranslateResult): TranslateResult => {
+  if (result.isError || !getSettings("ifShowPinyin") || !isChineseLang(result.sourceLanguage))
+    return result;
+  return { ...result, pinyinText: toPinyin(sourceWord) };
 };
 
 const GOOGLE_TRANSLATE_PA_KEY = "AIzaSyDLEeFI5OtFBwYBIoK_jj5m32rZK5CkCXA";
@@ -147,6 +156,7 @@ export default async (
     return {
       resultText: "",
       candidateText: "",
+      pinyinText: "",
       sourceLanguage: "en",
       percentage: 0,
       statusText: "OK",
@@ -157,12 +167,12 @@ export default async (
   const translationApi = getSettings("translationApi") as string;
 
   const cachedResult = await getHistory(sourceWord, sourceLang, targetLang, translationApi);
-  if (cachedResult) return cachedResult;
+  if (cachedResult) return addPinyin(sourceWord, cachedResult);
 
   const result =
     translationApi === "google"
       ? await sendRequestToGoogle(sourceWord, sourceLang, targetLang)
       : await sendRequestToDeepL(sourceWord, sourceLang, targetLang);
   setHistory(sourceWord, sourceLang, targetLang, translationApi, result);
-  return result;
+  return addPinyin(sourceWord, result);
 };

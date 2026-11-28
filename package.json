@@ -8,6 +8,7 @@
   "dependencies": {
     "browser-info": "^1.2.0",
     "loglevel": "^1.9.2",
+    "pinyin-pro": "^3.29.5",
     "query-string": "^6.1.0",
     "react": "^16.13.1",
     "react-copy-to-clipboard": "^5.0.1",

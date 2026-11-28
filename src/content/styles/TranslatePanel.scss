@@ -68,6 +68,13 @@
         .simple-translate-result {
           color: var(--simple-translate-main-text);
         }
+        .simple-translate-pinyin {
+          color: var(--simple-translate-sub-text);
+          margin-bottom: 0.5em;
+          &:empty {
+            margin-bottom: 0;
+          }
+        }
         .simple-translate-candidate,
         .simple-translate-error {
           color: var(--simple-translate-sub-text);

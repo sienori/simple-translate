@@ -153,6 +153,13 @@ export default [
         type: "checkbox",
         default: true,
         shouldShow: () => getSettings("translationApi") === "google"
+      },
+      {
+        id: "ifShowPinyin",
+        title: "ifShowPinyinLabel",
+        captions: ["ifShowPinyinCaptionLabel"],
+        type: "checkbox",
+        default: false
       }
     ]
   },

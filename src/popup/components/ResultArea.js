@@ -2,17 +2,13 @@ import React from "react";
 import browser from "webextension-polyfill";
 import { getSettings } from "src/settings/settings";
 import openUrl from "src/common/openUrl";
+import splitLine from "src/common/splitLine";
 import CopyButton from "./CopyButton";
 import ListenButton from "./ListenButton";
 import "../styles/ResultArea.scss";
 
-const splitLine = text => {
-  const regex = /(\n)/g;
-  return text.split(regex).map((line, i) => (line.match(regex) ? <br key={i} /> : line));
-};
-
 export default props => {
-  const { resultText, candidateText, isError, errorMessage, targetLang } = props;
+  const { resultText, candidateText, pinyinText, isError, errorMessage, targetLang } = props;
   const shouldShowCandidate = getSettings("ifShowCandidate");
   const translationApi = getSettings("translationApi");
 
@@ -28,6 +24,9 @@ export default props => {
 
   return (
     <div id="resultArea">
+      <p className="pinyinText" dir="auto">
+        {splitLine(pinyinText || "")}
+      </p>
       <p className="resultText" dir="auto">
         {splitLine(resultText)}
       </p>

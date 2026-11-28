@@ -44,6 +44,7 @@ export default class PopupPage extends Component {
       inputText: "",
       resultText: "",
       candidateText: "",
+      pinyinText: "",
       sourceLang: "",
       isError: false,
       errorMessage: "",
@@ -127,6 +128,7 @@ export default class PopupPage extends Component {
     this.setState({
       resultText: result.resultText,
       candidateText: result.candidateText,
+      pinyinText: result.pinyinText,
       sourceLang: result.sourceLanguage,
       isError: result.isError,
       errorMessage: result.errorMessage
@@ -193,6 +195,7 @@ export default class PopupPage extends Component {
           targetLang={this.state.targetLang}
           resultText={this.state.resultText}
           candidateText={this.state.candidateText}
+          pinyinText={this.state.pinyinText}
           isError={this.state.isError}
           errorMessage={this.state.errorMessage}
         />

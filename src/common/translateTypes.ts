@@ -1,6 +1,7 @@
 export interface TranslateResult {
   resultText: string;
   candidateText: string;
+  pinyinText: string;
   sourceLanguage: string;
   percentage: number;
   isError: boolean;
@@ -47,6 +48,7 @@ export type FetchResult = Response | { status: number; statusText: string };
 export const emptyTranslateResult = (): TranslateResult => ({
   resultText: "",
   candidateText: "",
+  pinyinText: "",
   sourceLanguage: "",
   percentage: 0,
   isError: false,

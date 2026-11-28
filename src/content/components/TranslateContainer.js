@@ -45,6 +45,7 @@ export default class TranslateContainer extends Component {
       currentLang: getSettings("targetLang"),
       resultText: "",
       candidateText: "",
+      pinyinText: "",
       isError: false,
       errorMessage: ""
     };
@@ -104,6 +105,7 @@ export default class TranslateContainer extends Component {
       panelPosition: panelPosition,
       resultText: result.resultText,
       candidateText: getSettings("ifShowCandidate") ? result.candidateText : "",
+      pinyinText: result.pinyinText,
       isError: result.isError,
       errorMessage: result.errorMessage,
       currentLang: shouldSwitchSecondLang ? secondLang : targetLang
@@ -129,6 +131,7 @@ export default class TranslateContainer extends Component {
           currentLang={this.state.currentLang}
           resultText={this.state.resultText}
           candidateText={this.state.candidateText}
+          pinyinText={this.state.pinyinText}
           isError={this.state.isError}
           errorMessage={this.state.errorMessage}
           hidePanel={this.hidePanel}

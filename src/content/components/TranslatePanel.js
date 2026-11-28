@@ -2,17 +2,13 @@ import browser from "webextension-polyfill";
 import React, { Component } from "react";
 import ReactDOM from "react-dom";
 import { getSettings } from "src/settings/settings";
+import splitLine from "src/common/splitLine";
 import "../styles/TranslatePanel.scss";
 import {
   getBackgroundColor,
   getCandidateFontColor,
   getResultFontColor
 } from "../../settings/defaultColors";
-
-const splitLine = text => {
-  const regex = /(\n)/g;
-  return text.split(regex).map((line, i) => (line.match(regex) ? <br key={i} /> : line));
-};
 
 export default class TranslatePanel extends Component {
   constructor(props) {
@@ -146,6 +142,7 @@ export default class TranslatePanel extends Component {
     const isChangedContents =
       this.props.resultText !== nextProps.resultText ||
       this.props.candidateText !== nextProps.candidateText ||
+      this.props.pinyinText !== nextProps.pinyinText ||
       this.props.position !== nextProps.position;
 
     if (isChangedContents && nextProps.shouldShow) this.setState({ shouldResize: true });
@@ -173,6 +170,7 @@ export default class TranslatePanel extends Component {
       currentLang,
       resultText,
       candidateText,
+      pinyinText,
       isError,
       errorMessage
     } = this.props;
@@ -208,6 +206,9 @@ export default class TranslatePanel extends Component {
         <div className="simple-translate-result-wrapper" ref="wrapper" style={wrapperStyles}>
           <div className="simple-translate-move" draggable="true" ref="move"></div>
           <div className="simple-translate-result-contents">
+            <p className="simple-translate-pinyin" style={getCandidateFontColor()} dir="auto">
+              {splitLine(pinyinText || "")}
+            </p>
             <p className="simple-translate-result" style={getResultFontColor()} dir="auto">
               {splitLine(resultText)}
             </p>

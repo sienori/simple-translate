@@ -14,6 +14,13 @@
     &.resultText {
       color: var(--main-text);
     }
+    &.pinyinText {
+      color: var(--sub-text);
+      margin-bottom: 0.5em;
+      &:empty {
+        margin-bottom: 0;
+      }
+    }
     &.candidateText,
     &.error {
       color: var(--sub-text);

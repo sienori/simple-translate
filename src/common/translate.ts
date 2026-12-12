@@ -73,7 +73,8 @@ const sendRequestToGoogle = async (
 
   const result = (await (response as Response).json()) as GoogleTranslatePaResponse;
 
-  resultData.sourceLanguage = result.sourceLanguage;
+  // Google reports Hebrew with the legacy code "iw", but the language list uses "he"
+  resultData.sourceLanguage = result.sourceLanguage === "iw" ? "he" : result.sourceLanguage;
   resultData.percentage = result.detectedLanguages.srclangsConfidences[0] ?? 0;
   resultData.resultText = result.translation;
   if (result.bilingualDictionary) {
